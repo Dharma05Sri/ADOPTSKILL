@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- =========================================================
+         ADOPT SKILL
+         Main Dashboard - index.html
+
+         Architecture:
+         HTML  = structure
+         CSS   = visual design
+         JS    = interaction and application logic
+
+         This file intentionally contains STRUCTURE rather than
+         thousands of lines of styling and JavaScript.
+    ========================================================== -->
+
+    <meta charset="UTF-8">
+
+    <!-- Mobile responsiveness -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- Basic SEO -->
+    <meta
+        name="description"
+        content="ADOPT SKILL - A modern learning platform for programming, artificial intelligence, software development and computer science."
+    >
+
+    <meta
+        name="keywords"
+        content="programming, Python, Java, C, C++, AI, machine learning, computer science, learning platform"
+    >
+
+    <meta name="author" content="ADOPT SKILL">
+
+    <!-- Theme color for supported mobile browsers -->
+    <meta name="theme-color" content="#070b14">
+
+    <title>ADOPT SKILL | Learn. Build. Master.</title>
+
+
+    <!-- =========================================================
+         FONT
+         ========================================================= -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         ICON LIBRARY
+         ========================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- =========================================================
+         GOOGLE ADSENSE
+         
+         Add your own approved AdSense publisher script here
+         after your AdSense account/site has been configured.
+
+         Example structure:
+
+         <script
+             async
+             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR_PUBLISHER_ID"
+             crossorigin="anonymous">
+         </script>
+
+         Do not place arbitrary or unapproved IDs here.
+    ========================================================== -->
+
+
+    <!-- =========================================================
+         GOOGLE ANALYTICS
+
+         Add your own Google Analytics Measurement ID here.
+
+         Example:
+
+         <script async
+             src="https://www.googletagmanager.com/gtag/js?id=YOUR_ID">
+         </script>
+
+         <script>
+             window.dataLayer = window.dataLayer || [];
+
+             function gtag() {
+                 dataLayer.push(arguments);
+             }
+
+             gtag('js', new Date());
+
+             gtag('config', 'YOUR_ID');
+         </script>
+
+         Make sure your analytics/privacy setup complies with
+         the requirements applicable to your users.
+    ========================================================== -->
+
+
+    <!-- =========================================================
+         APPLICATION STYLES
+         ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="styles.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =========================================================
+         APPLICATION WRAPPER
+         ========================================================== -->
+
+    <div
+        id="app"
+        class="app"
+    >
+
+
+        <!-- =====================================================
+             MOBILE OVERLAY
+
+             Used when the sidebar is opened on a small screen.
+        ====================================================== -->
+
+        <div
+            id="sidebarOverlay"
+            class="sidebar-overlay"
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="sidebar"
+            class="sidebar"
+            aria-label="Main navigation"
+        >
+
+            <!-- Brand -->
+            <div class="sidebar-brand">
+
+                <a
+                    href="#dashboard"
+                    class="brand"
+                    aria-label="ADOPT SKILL Home"
+                >
+
+                    <span class="brand-mark">
+                        <i class="fa-solid fa-bolt"></i>
+                    </span>
+
+                    <span class="brand-text">
+                        ADOPT
+                        <strong>SKILL</strong>
+                    </span>
+
+                </a>
+
+
+                <!-- Mobile close button -->
+                <button
+                    id="closeSidebar"
+                    class="icon-button mobile-only"
+                    type="button"
+                    aria-label="Close navigation"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 USER MINI PROFILE
+            ================================================== -->
+
+            <div class="sidebar-user">
+
+                <div class="avatar">
+                    <span id="sidebarAvatar">
+                        A
+                    </span>
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <strong id="sidebarUserName">
+                        Learner
+                    </strong>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+                <button
+                    class="icon-button"
+                    type="button"
+                    aria-label="User options"
+                    id="userOptionsButton"
+                >
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 PRIMARY NAVIGATION
+            ================================================== -->
+
+            <nav class="sidebar-navigation">
+
+                <p class="navigation-label">
+                    MAIN
+                </p>
+
+
+                <a
+                    href="#dashboard"
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-grid-2"></i>
+                    </span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#courses"
+                    class="nav-item"
+                    data-page="courses"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+
+                    <span>
+                        Courses
+                    </span>
+
+                    <span class="nav-badge">
+                        20+
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#learning-path"
+                    class="nav-item"
+                    data-page="learning-path"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </span>
+
+                    <span>
+                        Learning Path
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#certificates"
+                    class="nav-item"
+                    data-page="certificates"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-certificate"></i>
+                    </span>
+
+                    <span>
+                        Certificates
+                    </span>
+
+                </a>
+
+
+                <!-- =================================================
+                     COMPUTER SCIENCE SECTION
+                ================================================== -->
+
+                <p class="navigation-label">
+                    COMPUTER SCIENCE
+                </p>
+
+
+                <a
+                    href="#python"
+                    class="nav-item course-nav"
+                    data-course="python"
+                >
+
+                    <span class="course-dot python">
+                    </span>
+
+                    <span>
+                        Python
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#java"
+                    class="nav-item course-nav"
+                    data-course="java"
+                >
+
+                    <span class="course-dot java">
+                    </span>
+
+                    <span>
+                        Java
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#c"
+                    class="nav-item course-nav"
+                    data-course="c"
+                >
+
+                    <span class="course-dot c">
+                    </span>
+
+                    <span>
+                        C Programming
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#cpp"
+                    class="nav-item course-nav"
+                    data-course="cpp"
+                >
+
+                    <span class="course-dot cpp">
+                    </span>
+
+                    <span>
+                        C++
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#ai-ml"
+                    class="nav-item course-nav"
+                    data-course="ai-ml"
+                >
+
+                    <span class="course-dot ai">
+                    </span>
+
+                    <span>
+                        AI & ML
+                    </span>
+
+                </a>
+
+                <!-- =================================================
+                     GLOBAL LANGUAGES SECTION
+                ================================================== -->
+                <p class="navigation-label">
+                    LANGUAGES
+                </p>
+
+                <a href="#german-a1" class="nav-item course-nav" data-course="german">
+                    <span class="course-dot german"></span>
+                    <span>German A1</span>
+                </a>
+
+                <a href="#japanese-n5" class="nav-item course-nav" data-course="japanese">
+                    <span class="course-dot japanese"></span>
+                    <span>Japanese N5</span>
+                </a>
+
+                <!-- =================================================
+                     ACCOUNT
+                ================================================== -->
+
+                <p class="navigation-label">
+                    ACCOUNT
+                </p>
+
+
+                <a
+                    href="#profile"
+                    class="nav-item"
+                    data-page="profile"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+
+                    <span>
+                        Profile
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#settings"
+                    class="nav-item"
+                    data-page="settings"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </span>
+
+                    <span>
+                        Settings
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- =================================================
+                 SIDEBAR FOOTER
+            ================================================== -->
+
+            <div class="sidebar-footer">
+
+                <div class="upgrade-card">
+
+                    <div class="upgrade-icon">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+
+                    <strong>
+                        Keep learning
+                    </strong>
+
+                    <p>
+                        Complete your next lesson and keep your
+                        learning streak alive.
+                    </p>
+
+                    <a
+                        href="#courses"
+                        class="upgrade-button"
+                    >
+                        Explore Courses
+                    </a>
+
+                </div>
+
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    <span>
+                        Sign out
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN APPLICATION
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOP HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <!-- Mobile menu -->
+                    <button
+                        id="openSidebar"
+                        class="icon-button mobile-only"
+                        type="button"
+                        aria-label="Open navigation"
+                    >
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+
+                    <!-- Search -->
+                    <div class="search-container">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            id="globalSearch"
+                            type="search"
+                            placeholder="Search courses, lessons, topics..."
+                            autocomplete="off"
+                            aria-label="Search courses"
+                        >
+
+                        <kbd>
+                            /
+                        </kbd>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-actions">
+
+
+                    <!-- Notifications -->
+
+                    <button
+                        id="notificationButton"
+                        class="header-icon-button"
+                        type="button"
+                        aria-label="Notifications"
+                    >
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span
+                            class="notification-dot"
+                            aria-hidden="true"
+                        ></span>
+
+                    </button>
+
+
+                    <!-- Theme -->
+
+                    <button
+                        id="themeButton"
+                        class="header-icon-button"
+                        type="button"
+                        aria-label="Toggle theme"
+                    >
+
+                        <i class="fa-solid fa-moon"></i>
+
+                    </button>
+
+
+                    <!-- User -->
+
+                    <button
+                        id="headerProfileButton"
+                        class="header-profile"
+                        type="button"
+                    >
+
+                        <span class="header-avatar">
+                            A
+                        </span>
+
+                        <span class="header-user-text">
+
+                            <strong id="headerUserName">
+                                Learner
+                            </strong>
+
+                            <small>
+                                Student
+                            </small>
+
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 PAGE CONTENT
+            ================================================== -->
+
+            <div class="page-container">
+
+
+                <!-- =================================================
+                     DASHBOARD HERO
+                ================================================== -->
+
+                <section
+                    id="dashboard"
+                    class="dashboard-section"
+                    aria-labelledby="welcomeTitle"
+                >
+
+                    <div class="welcome-content">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                YOUR LEARNING JOURNEY
+                            </p>
+
+                            <h1 id="welcomeTitle">
+                                Welcome back,
+                                <span id="welcomeName">
+                                    Learner
+                                </span>.
+                            </h1>
+
+                            <p class="welcome-description">
+                                Continue building your skills.
+                                Your next achievement is only
+                                one lesson away.
+                            </p>
+
+                        </div>
+
+
+                        <div class="hero-actions">
+
+                            <a
+                                href="#courses"
+                                class="primary-button"
+                            >
+
+                                <i class="fa-solid fa-play"></i>
+
+                                Continue Learning
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         QUICK STATS
+                    ================================================== -->
+
+                    <div class="stats-grid">
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+
+                            <div class="stat-information">
+
+                                <span>
+                                    Courses in progress
+                                </span>
+
+                                <strong id="coursesInProgress">
+                                    3
+                                </strong>
+
+                            </div>
+
+                            <span class="stat-trend positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                Active
+                            </span>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+
+                            <div class="stat-information">
+
+                                <span>
+                                    Learning hours
+                                </span>
+
+                                <strong id="learningHours">
+                                    24.5
+                                </strong>
+
+                            </div>
+
+                            <span class="stat-trend">
+                                This month
+                            </span>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+
+                            <div class="stat-information">
+
+                                <span>
+                                    Lessons completed
+                                </span>
+
+                                <strong id="lessonsCompleted">
+                                    42
+                                </strong>
+
+                            </div>
+
+                            <span class="stat-trend positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                12%
+                            </span>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon orange">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+
+                            <div class="stat-information">
+
+                                <span>
+                                    Learning streak
+                                </span>
+
+                                <strong id="learningStreak">
+                                    7 days
+                                </strong>
+
+                            </div>
+
+                            <span class="stat-trend positive">
+                                Keep going!
+                            </span>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CONTINUE LEARNING
+                    ================================================== -->
+
+                    <section class="content-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <p class="section-eyebrow">
+                                    PICK UP WHERE YOU LEFT OFF
+                                </p>
+
+                                <h2>
+                                    Continue Learning
+                                </h2>
+
+                            </div>
+
+                            <a
+                                href="#courses"
+                                class="text-button"
+                            >
+                                View all
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <article
+                            class="continue-card"
+                            data-course-id="python"
+                        >
+
+                            <div class="continue-course-icon python-icon">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+
+                            <div class="continue-course-info">
+
+                                <div class="course-title-row">
+
+                                    <div>
+
+                                        <span class="course-category">
+                                            PROGRAMMING
+                                        </span>
+
+                                        <h3>
+                                            Python Programming
+                                        </h3>
+
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        64%
+                                    </span>
+
+                                </div>
+
+
+                                <div class="progress-container">
+
+                                    <div
+                                        class="progress-bar"
+                                        role="progressbar"
+                                        aria-valuenow="64"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                    >
+
+                                        <span
+                                            style="width: 64%"
+                                        ></span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="continue-meta">
+
+                                    <span>
+                                        <i class="fa-solid fa-book"></i>
+                                        16 / 25 lessons
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-clock"></i>
+                                        4h 20m remaining
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="#lesson"
+                                class="secondary-button"
+                                data-action="continue-course"
+                                data-course="python"
+                            >
+                                Continue
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </article>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         COURSE CATALOGUE
+                    ================================================== -->
+
+                    <section
+                        id="courses"
+                        class="content-section"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <p class="section-eyebrow">
+                                    EXPLORE YOUR POTENTIAL
+                                </p>
+
+                                <h2>
+                                    Recommended Courses
+                                </h2>
+
+                            </div>
+
+                            <a
+                                href="#all-courses"
+                                class="text-button"
+                            >
+                                Browse all
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <!-- Course filters -->
+
+                        <div
+                            class="course-filters"
+                            role="tablist"
+                            aria-label="Course categories"
+                        >
+
+                            <button
+                                class="filter-button active"
+                                type="button"
+                                data-filter="all"
+                            >
+                                All
+                            </button>
+
+                            <button
+                                class="filter-button"
+                                type="button"
+                                data-filter="programming"
+                            >
+                                Programming
+                            </button>
+
+                            <button
+                                class="filter-button"
+                                type="button"
+                                data-filter="ai"
+                            >
+                                AI & ML
+                            </button>
+
+                            <button
+                                class="filter-button"
+                                type="button"
+                                data-filter="development"
+                            >
+                                Development
+                            </button>
+
+                            <button
+                                class="filter-button"
+                                type="button"
+                                data-filter="security"
+                            >
+                                Cybersecurity
+                            </button>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             COURSE GRID
+
+                             JavaScript can later generate these cards
+                             dynamically from a database/API.
+                        ================================================== -->
+
+                        <div
+                            id="courseGrid"
+                            class="course-grid"
+                        >
+
+
+                            <!-- PYTHON -->
+
+                            <article
+                                class="course-card"
+                                data-category="programming"
+                                data-course="python"
+                            >
+
+                                <div class="course-card-header python-gradient">
+
+                                    <div class="course-large-icon">
+                                        <i class="fa-brands fa-python"></i>
+                                    </div>
+
+                                    <span class="course-level">
+                                        BEGINNER
+                                    </span>
+
+                                    <button
+                                        class="course-menu"
+                                        type="button"
+                                        aria-label="Course options"
+                                    >
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+
+                                </div>
+
+
+                                <div class="course-card-body">
+
+                                    <span class="course-category">
+                                        PROGRAMMING
+                                    </span>
+
+                                    <h3>
+                                        Python Programming
+                                    </h3>
+
+                                    <p>
+                                        Learn Python from the
+                                        fundamentals through
+                                        practical programming
+                                        projects.
+                                    </p>
+
+
+                                    <div class="course-details">
+
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            18 hours
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            25 lessons
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            Beginner
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="course-card-footer">
+
+                                        <a
+                                            href="#course/python"
+                                            class="course-button"
+                                            data-action="start-course"
+                                            data-course="python"
+                                        >
+                                            Start Course
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- JAVA -->
+
+                            <article
+                                class="course-card"
+                                data-category="programming"
+                                data-course="java"
+                            >
+
+                                <div class="course-card-header java-gradient">
+
+                                    <div class="course-large-icon">
+                                        <i class="fa-brands fa-java"></i>
+                                    </div>
+
+                                    <span class="course-level">
+                                        INTERMEDIATE
+                                    </span>
+
+                                    <button
+                                        class="course-menu"
+                                        type="button"
+                                        aria-label="Course options"
+                                    >
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+
+                                </div>
+
+
+                                <div class="course-card-body">
+
+                                    <span class="course-category">
+                                        PROGRAMMING
+                                    </span>
+
+                                    <h3>
+                                        Java Programming
+                                    </h3>
+
+                                    <p>
+                                        Build a strong foundation
+                                        in Java, object-oriented
+                                        programming and application
+                                        development.
+                                    </p>
+
+
+                                    <div class="course-details">
+
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            24 hours
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            32 lessons
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            Intermediate
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="course-card-footer">
+
+                                        <a
+                                            href="#course/java"
+                                            class="course-button"
+                                            data-action="start-course"
+                                            data-course="java"
+                                        >
+                                            Start Course
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- C -->
+
+                            <article
+                                class="course-card"
+                                data-category="programming"
+                                data-course="c"
+                            >
+
+                                <div class="course-card-header c-gradient">
+
+                                    <div class="course-large-icon">
+                                        <span class="letter-icon">
+                                            C
+                                        </span>
+                                    </div>
+
+                                    <span class="course-level">
+                                        BEGINNER
+                                    </span>
+
+                                    <button
+                                        class="course-menu"
+                                        type="button"
+                                        aria-label="Course options"
+                                    >
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+
+                                </div>
+
+
+                                <div class="course-card-body">
+
+                                    <span class="course-category">
+                                        PROGRAMMING
+                                    </span>
+
+                                    <h3>
+                                        C Programming
+                                    </h3>
+
+                                    <p>
+                                        Understand programming
+                                        fundamentals, memory,
+                                        pointers and structured
+                                        programming.
+                                    </p>
+
+
+                                    <div class="course-details">
+
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            20 hours
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            28 lessons
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            Beginner
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="course-card-footer">
+
+                                        <a
+                                            href="#course/c"
+                                            class="course-button"
+                                            data-action="start-course"
+                                            data-course="c"
+                                        >
+                                            Start Course
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- C++ -->
+
+                            <article
+                                class="course-card"
+                                data-category="programming"
+                                data-course="cpp"
+                            >
+
+                                <div class="course-card-header cpp-gradient">
+
+                                    <div class="course-large-icon">
+                                        <span class="letter-icon">
+                                            C++
+                                        </span>
+                                    </div>
+
+                                    <span class="course-level">
+                                        INTERMEDIATE
+                                    </span>
+
+                                    <button
+                                        class="course-menu"
+                                        type="button"
+                                        aria-label="Course options"
+                                    >
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+
+                                </div>
+
+
+                                <div class="course-card-body">
+
+                                    <span class="course-category">
+                                        PROGRAMMING
+                                    </span>
+
+                                    <h3>
+                                        C++ Development
+                                    </h3>
+
+                                    <p>
+                                        Master modern C++,
+                                        object-oriented programming,
+                                        STL and practical projects.
+                                    </p>
+
+
+                                    <div class="course-details">
+
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            26 hours
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            34 lessons
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            Intermediate
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="course-card-footer">
+
+                                        <a
+                                            href="#course/cpp"
+                                            class="course-button"
+                                            data-action="start-course"
+                                            data-course="cpp"
+                                        >
+                                            Start Course
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- AI / ML -->
+
+                            <article
+                                class="course-card featured-course"
+                                data-category="ai"
+                                data-course="ai-ml"
+                            >
+
+                                <div class="course-card-header ai-gradient">
+
+                                    <div class="course-large-icon">
+                                        <i class="fa-solid fa-brain"></i>
+                                    </div>
+
+                                    <span class="course-level">
+                                        ADVANCED
+                                    </span>
+
+                                    <span class="featured-label">
+                                        FEATURED
+                                    </span>
+
+                                    <button
+                                        class="course-menu"
+                                        type="button"
+                                        aria-label="Course options"
+                                    >
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+
+                                </div>
+
+
+                                <div class="course-card-body">
+
+                                    <span class="course-category">
+                                        ARTIFICIAL INTELLIGENCE
+                                    </span>
+
+                                    <h3>
+                                        AI & Machine Learning
+                                    </h3>
+
+                                    <p>
+                                        Explore machine learning,
+                                        neural networks, model
+                                        evaluation and practical
+                                        AI projects.
+                                    </p>
+
+
+                                    <div class="course-details">
+
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            40 hours
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            48 lessons
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            Advanced
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="course-card-footer">
+
+                                        <a
+                                            href="#course/ai-ml"
+                                            class="course-button"
+                                            data-action="start-course"
+                                            data-course="ai-ml"
+                                        >
+                                            Start Course
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- SOFTWARE DEVELOPMENT -->
+
+                            <article
+                                class="course-card"
+                                data-category="development"
+                                data-course="software-development"
+                            >
+
+                                <div class="course-card-header development-gradient">
+
+                                    <div class="course-large-icon">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+
+                                    <span class="course-level">
+                                        INTERMEDIATE
+                                    </span>
+
+                                    <button
+                                        class="course-menu"
+                                        type="button"
+                                        aria-label="Course options"
+                                    >
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+
+                                </div>
+
+
+                                <div class="course-card-body">
+
+                                    <span class="course-category">
+                                        SOFTWARE DEVELOPMENT
+                                    </span>
+
+                                    <h3>
+                                        Software Development
+                                    </h3>
+
+                                    <p>
+                                        Learn software engineering
+                                        principles, architecture,
+                                        testing and development
+                                        workflows.
+                                    </p>
+
+
+                                    <div class="course-details">
+
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            30 hours
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-layer-group"></i>
+                                            36 lessons
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            Intermediate
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="course-card-footer">
+
+                                        <a
+                                            href="#course/software-development"
+                                            class="course-button"
+                                            data-action="start-course"
+                                            data-course="software-development"
+                                        >
+                                            Start Course
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+                                                                      <!-- GERMAN A1 -->
+                            <article class="course-card" data-category="languages" data-course="german">
+                                <div class="course-card-header german-gradient">
+                                    <div class="course-large-icon">
+                                        <i class="fa-solid fa-language"></i>
+                                    </div>
+                                    <span class="course-level">BEGINNER A1</span>
+                                </div>
+                                <div class="course-card-body">
+                                    <span class="course-category">FOREIGN LANGUAGES</span>
+                                    <h3>German A1 Foundation</h3>
+                                    <p>Master the basics of German grammar, vocabulary, and daily conversational skills required for the A1 certification.</p>
+                                    <div class="course-card-footer">
+                                        <a href="#course/german" class="course-button">
+                                            Start Course <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- JAPANESE N5 -->
+                            <article class="course-card" data-category="languages" data-course="japanese">
+                                <div class="course-card-header japanese-gradient">
+                                    <div class="course-large-icon">
+                                        <i class="fa-solid fa-language"></i>
+                                    </div>
+                                    <span class="course-level">BEGINNER N5</span>
+                                </div>
+                                <div class="course-card-body">
+                                    <span class="course-category">FOREIGN LANGUAGES</span>
+                                    <h3>Japanese N5 Mastery</h3>
+                                    <p>Learn Hiragana, Katakana, basic Kanji, and essential grammar patterns to pass the JLPT N5 examination.</p>
+                                    <div class="course-card-footer">
+                                        <a href="#course/japanese" class="course-button">
+                                            Start Course <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+
+
+
+                        </div>
+
+                    </section>
+                                                                   
+
+
+
+                    <!-- =================================================
+                         LEARNING ROADMAP
+                    ================================================== -->
+
+                    <section
+                        id="learning-path"
+                        class="content-section"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <p class="section-eyebrow">
+                                    YOUR ROADMAP
+                                </p>
+
+                                <h2>
+                                    Build Your Computer Science Skills
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="roadmap">
+
+                            <div class="roadmap-line"></div>
+
+
+                            <!-- STEP 1 -->
+
+                            <article class="roadmap-step completed">
+
+                                <div class="roadmap-marker">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                </div>
+
+                                <div class="roadmap-content">
+
+                                    <span>
+                                        FOUNDATION
+                                    </span>
+
+                                    <h3>
+                                        Programming Fundamentals
+                                    </h3>
+
+                                    <p>
+                                        Learn algorithms, logic,
+                                        variables, data structures
+                                        and problem solving.
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- STEP 2 -->
+
+                            <article class="roadmap-step current">
+
+                                <div class="roadmap-marker">
+                                    2
+                                </div>
+
+                                <div class="roadmap-content">
+
+                                    <span>
+                                        DEVELOPMENT
+                                    </span>
+
+                                    <h3>
+                                        Choose Your Programming Path
+                                    </h3>
+
+                                    <p>
+                                        Build deeper skills with
+                                        Python, Java, C or C++.
+                                    </p>
+
+                                    <a
+                                        href="#courses"
+                                        class="text-button"
+                                    >
+                                        Explore courses
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- STEP 3 -->
+
+                            <article class="roadmap-step">
+
+                                <div class="roadmap-marker">
+                                    3
+                                </div>
+
+                                <div class="roadmap-content">
+
+                                    <span>
+                                        SPECIALIZATION
+                                    </span>
+
+                                    <h3>
+                                        AI, Security & Advanced Computing
+                                    </h3>
+
+                                    <p>
+                                        Move into advanced fields
+                                        after building your
+                                        programming foundation.
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- STEP 4 -->
+
+                            <article class="roadmap-step">
+
+                                <div class="roadmap-marker">
+                                    4
+                                </div>
+
+                                <div class="roadmap-content">
+
+                                    <span>
+                                        PROJECTS
+                                    </span>
+
+                                    <h3>
+                                        Build Real Projects
+                                    </h3>
+
+                                    <p>
+                                        Apply your knowledge to
+                                        practical projects and
+                                        assessments.
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- STEP 5 -->
+
+                            <article class="roadmap-step">
+
+                                <div class="roadmap-marker">
+                                    5
+                                </div>
+
+                                <div class="roadmap-content">
+
+                                    <span>
+                                        ACHIEVEMENT
+                                    </span>
+
+                                    <h3>
+                                        Earn Your Certificate
+                                    </h3>
+
+                                    <p>
+                                        Complete the required
+                                        learning path and earn
+                                        a verifiable certificate.
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         CERTIFICATES
+                    ================================================== -->
+
+                    <section
+                        id="certificates"
+                        class="content-section"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <p class="section-eyebrow">
+                                    ACHIEVEMENTS
+                                </p>
+
+                                <h2>
+                                    Your Certificates
+                                </h2>
+
+                            </div>
+
+                            <a
+                                href="#all-certificates"
+                                class="text-button"
+                            >
+                                View all
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <div class="certificate-grid">
+
+                            <article class="certificate-card locked">
+
+                                <div class="certificate-icon">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <span>
+                                        IN PROGRESS
+                                    </span>
+
+                                    <h3>
+                                        Python Programming
+                                    </h3>
+
+                                    <p>
+                                        Complete the remaining
+                                        lessons to unlock.
+                                    </p>
+
+                                </div>
+
+                                <div class="certificate-progress">
+
+                                    <div class="progress-bar">
+
+                                        <span
+                                            style="width:64%"
+                                        ></span>
+
+                                    </div>
+
+                                    <small>
+                                        64% complete
+                                    </small>
+
+                                </div>
+
+                            </article>
+
+
+                            <article class="certificate-card empty">
+
+                                <div class="certificate-icon">
+
+                                    <i class="fa-solid fa-certificate"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>
+                                        Your next certificate
+                                    </h3>
+
+                                    <p>
+                                        Complete another learning
+                                        path to earn an achievement.
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         PROFILE
+                    ================================================== -->
+
+                    <section
+                        id="profile"
+                        class="content-section profile-section"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <p class="section-eyebrow">
+                                    YOUR ACCOUNT
+                                </p>
+
+                                <h2>
+                                    Profile
+                                </h2>
+
+                            </div>
+
+                            <button
+                                id="editProfileButton"
+                                class="secondary-button"
+                                type="button"
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Edit Profile
+                            </button>
+
+                        </div>
+
+
+                        <article class="profile-card">
+
+                            <div class="profile-avatar-large">
+                                A
+                            </div>
+
+                            <div class="profile-information">
+
+                                <h3 id="profileName">
+                                    Learner
+                                </h3>
+
+                                <p id="profileEmail">
+                                    learner@example.com
+                                </p>
+
+                                <div class="profile-tags">
+
+                                    <span>
+                                        Student
+                                    </span>
+
+                                    <span>
+                                        Active learner
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         ADVERTISEMENT AREA
+
+                         Keep this area separate from learning content.
+                         Actual AdSense markup should only be inserted
+                         after your site/account is properly configured.
+                    ================================================== -->
+
+                    <section
+                        class="advertisement-section"
+                        aria-label="Advertisement"
+                    >
+
+                        <div class="advertisement-placeholder">
+
+                            <span>
+                                Advertisement
+                            </span>
+
+                        </div>
+
+                    </section>
+
+
+                </section>
+
+
+                <!-- =================================================
+                     FOOTER
+                ================================================== -->
+
+                <footer class="site-footer">
+
+                    <div class="footer-brand">
+
+                        <span class="brand-mark">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+
+                        <strong>
+                            ADOPT SKILL
+                        </strong>
+
+                    </div>
+
+
+                    <p>
+                        Learn. Build. Master.
+                    </p>
+
+
+                    <div class="footer-links">
+
+                        <a href="#about">
+                            About
+                        </a>
+
+                        <a href="#privacy">
+                            Privacy
+                        </a>
+
+                        <a href="#terms">
+                            Terms
+                        </a>
+
+                        <a href="#contact">
+                            Contact
+                        </a>
+
+                    </div>
+
+
+                    <p class="copyright">
+                        © <span id="currentYear"></span>
+                        ADOPT SKILL. All rights reserved.
+                    </p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         MODAL CONTAINER
+
+         JavaScript can dynamically populate this container.
+    ========================================================== -->
+
+    <div
+        id="modalContainer"
+        class="modal-container"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal-backdrop"
+            data-close-modal
+        ></div>
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <button
+                class="modal-close"
+                id="closeModal"
+                type="button"
+                aria-label="Close dialog"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div
+                id="modalContent"
+                class="modal-content"
+            >
+
+                <h2 id="modalTitle">
+                    ADOPT SKILL
+                </h2>
+
+                <p>
+                    Modal content will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION PANEL
+    ========================================================== -->
+
+    <div
+        id="notificationPanel"
+        class="notification-panel"
+        aria-hidden="true"
+    >
+
+        <div class="notification-header">
+
+            <h2>
+                Notifications
+            </h2>
+
+            <button
+                id="closeNotifications"
+                class="icon-button"
+                type="button"
+                aria-label="Close notifications"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div
+            id="notificationList"
+            class="notification-list"
+        >
+
+            <article class="notification-item">
+
+                <div class="notification-icon">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Keep your streak alive
+                    </strong>
+
+                    <p>
+                        Complete a lesson today.
+                    </p>
+
+                    <small>
+                        Just now
+                    </small>
+
+                </div>
+
+            </article>
+
+
+            <article class="notification-item">
+
+                <div class="notification-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        New course available
+                    </strong>
+
+                    <p>
+                        Explore the latest learning content.
+                    </p>
+
+                    <small>
+                        Today
+                    </small>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOAST CONTAINER
+    ========================================================== -->
+
+    <div
+        id="toastContainer"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- =========================================================
+         APPLICATION JAVASCRIPT
+    ========================================================== -->
+
+    <script
+        src="script.js"
+        defer
+    ></script>
+
+
+    <!-- =========================================================
+         NOSCRIPT FALLBACK
+    ========================================================== -->
+
+    <noscript>
+
+        <div class="noscript-message">
+
+            <strong>
+                JavaScript is required.
+            </strong>
+
+            <p>
+                Please enable JavaScript in your browser to use
+                the interactive ADOPT SKILL dashboard.
+            </p>
+
+        </div>
+          <!-- =========================================================
+         FUTURISTIC AI TUTOR ASSISTANT
+    ========================================================== -->
+    <div id="aiTutorWidget" class="ai-widget-container closed">
+        
+        <!-- Widget Header -->
+        <div class="ai-widget-header">
+            <div class="ai-avatar">
+                <i class="fa-solid fa-robot ai-pulse"></i>
+            </div>
+            <div class="ai-title">
+                <strong>ADOPT AI</strong>
+                <span class="online-status">Active & Ready</span>
+            </div>
+            <button id="toggleAiWidget" class="icon-button" aria-label="Minimize AI Tutor">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="ai-chat-area" id="aiChatHistory">
+            <div class="ai-message system-greeting">
+                <p>Hello! I am your ADOPT SKILL AI Tutor. Whether you are debugging a Machine Learning algorithm or translating Japanese, I am here to help you master this topic. What shall we learn today?</p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="ai-input-area">
+            <input 
+                type="text" 
+                id="aiUserInput" 
+                placeholder="Ask me to explain a concept..." 
+                autocomplete="off"
+            >
+            <button id="sendAiMessage" class="primary-button ai-send" aria-label="Send message">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+
+    </div>
+
+    </noscript>
+
+</body>
+</html>
